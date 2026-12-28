@@ -1,0 +1,37 @@
+### 1. Проверка профиля преподавателя (HTTP Basic Auth)
+GET http://localhost:8080/api/auth/me
+Authorization: Basic teacher 1234
+
+### 2. Создание нового теста преподавателем (201 Created)
+POST http://localhost:8080/api/teacher/tests
+Authorization: Basic teacher 1234
+Content-Type: application/json
+
+{
+  "title": "Проверка REST API",
+  "questions": [
+    {
+      "text": "Какой пул соединений настроен в проекте?",
+      "options": [
+        { "text": "HikariCP", "correct": true },
+        { "text": "C3P0", "correct": false }
+      ]
+    }
+  ]
+}
+
+### 3. Просмотр всех тестов и результатов преподавателем (200 OK)
+GET http://localhost:8080/api/teacher/tests
+Authorization: Basic teacher 1234
+
+### 4. Негативный сценарий: ученик пытается зайти в кабинет преподавателя (403 Forbidden)
+GET http://localhost:8080/api/teacher/tests
+Authorization: Basic student1 1234
+
+### 5. Получение теста учеником по коду (замени QUIZ-0000 на реальный код из шага 2)
+GET http://localhost:8080/api/student/tests/QUIZ-0000
+Authorization: Basic student1 1234
+
+### 6. Закрытие теста преподавателем (замени 1 на ID теста)
+PATCH http://localhost:8080/api/teacher/tests/1/close
+Authorization: Basic teacher 1234

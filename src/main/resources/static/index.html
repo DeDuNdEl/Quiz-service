@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizPlatform — Система тестирования</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <div class="brand">QuizPlatform <span class="badge">Spring Boot REST</span></div>
+        <div id="userBar" class="user-bar hidden">
+            <span id="currentUserLabel"></span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- 1. ЭКРАН ВХОДА И РЕГИСТРАЦИИ -->
+    <section id="loginView" class="card login-card">
+        <div class="auth-tabs">
+            <button id="tabLoginBtn" class="tab-btn active" onclick="switchAuthTab('login')">Вход</button>
+            <button id="tabRegisterBtn" class="tab-btn" onclick="switchAuthTab('register')">Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="loginFormBlock">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="loginUsername" placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль">
+            </div>
+            <button class="btn btn-primary w-100" onclick="login()">Войти</button>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerFormBlock" class="hidden">
+            <div class="form-group">
+                <label>ФИО</label>
+                <input type="text" id="regFullName" placeholder="Например: Сидоров Иван">
+            </div>
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="regUsername" placeholder="Придумайте логин">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="regPassword" placeholder="Придумайте пароль">
+            </div>
+            <div class="form-group">
+                <label>Роль</label>
+                <select id="regRole">
+                    <option value="STUDENT">Ученик (прохождение тестов)</option>
+                    <option value="TEACHER">Преподаватель (создание тестов)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary w-100" onclick="register()">Создать аккаунт</button>
+        </div>
+    </section>
+
+    <!-- 2. КАБИНЕТ ПРЕПОДАВАТЕЛЯ -->
+    <section id="teacherView" class="grid-2 hidden">
+        <div class="card">
+            <h2>Создать новый тест</h2>
+            <div class="form-group">
+                <label>Название теста</label>
+                <input type="text" id="testTitle" placeholder="Например: Основы Java">
+            </div>
+            <div id="questionsBuilder"></div>
+            <div class="actions-row">
+                <button class="btn btn-outline" onclick="addQuestionBlock()">+ Добавить вопрос</button>
+                <button class="btn btn-primary" onclick="createTest()">Сохранить и получить ссылку</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header-row">
+                <h2>Мои тесты и результаты</h2>
+                <button class="btn btn-outline btn-sm" onclick="loadTeacherTests()">Обновить</button>
+            </div>
+            <div id="teacherTestsList"></div>
+        </div>
+    </section>
+
+    <!-- 3. КАБИНЕТ УЧЕНИКА -->
+    <section id="studentView" class="hidden">
+        <div class="card search-bar-card">
+            <h2>Пройти тест по коду-ссылке</h2>
+            <div class="inline-form">
+                <input type="text" id="shareCodeInput" placeholder="Введите код теста (например: QUIZ-1234)">
+                <button class="btn btn-primary" onclick="loadTestForStudent()">Открыть тест</button>
+            </div>
+        </div>
+
+        <div id="studentQuizContainer" class="card hidden">
+            <div class="card-header-row">
+                <h2 id="studentQuizTitle"></h2>
+                <span id="studentQuizStatus" class="status-pill"></span>
+            </div>
+            <form id="studentQuizForm"></form>
+            <button class="btn btn-primary" onclick="submitStudentAttempt()">Отправить ответы</button>
+        </div>
+
+        <div id="studentResultCard" class="card hidden"></div>
+    </section>
+</main>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
