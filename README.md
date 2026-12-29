@@ -6,25 +6,21 @@
 * **Frontend:** HTML / CSS / Vanilla JS (встроен в `src/main/resources/static`)
 
 ---
+## 1. Как запустить сервис и базу данных
 
-## 1. Как запустить базу данных и сервис
-
-1. **Запустите PostgreSQL в Docker:**
+1. **Соберите и запустите контейнеры приложения и PostgreSQL:**
    ```bash
-   docker compose up -d
+   docker compose up -d --build
    ```
-   *(Поднимется контейнер `quiz-postgres` на порту `5432`, база `quiz_db`, пользователь `quiz_user`, пароль `quiz_password`).*
+   *(Поднимутся два контейнера: `quiz-postgres` с БД PostgreSQL 16 и `quiz-app` со Spring Boot приложением. Flyway автоматически создаст таблицы `V1__init.sql`, а `DataInitializer` добавит тестовые аккаунты).*
 
-2. **Запустите Spring Boot приложение:**
-    * Через среду разработки: запустите класс `com.example.quiz.QuizApplication`.
-    * Или через терминал:
-      ```bash
-      ./mvnw spring-boot:run
-      ```
-   При первом запуске Flyway автоматически создаст таблицы (`V1__init.sql`), а `DataInitializer` добавит тестовые аккаунты.
-
-3. **Откройте веб-интерфейс:**
+2. **Откройте веб-интерфейс:**
    Перейдите в браузере по адресу: `http://localhost:8080`
+
+3. **Остановка сервисов (данные в БД сохраняются в volume `postgres_data`):**
+   ```bash
+   docker compose down
+   ```
 
 ---
 
