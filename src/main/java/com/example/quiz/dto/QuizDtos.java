@@ -21,7 +21,8 @@ public class QuizDtos {
     // Создание теста преподавателем
     public record CreateOptionRequest(@NotBlank(message = "Текст варианта не может быть пустым") String text, boolean correct) {}
     public record CreateQuestionRequest(
-            @NotBlank(message = "Текст вопроса не может быть пустым") Sобавьте варианты ответа") @Valid List<CreateOptionRequest> options
+            @NotBlank(message = "Текст вопроса не может быть пустым") String text,
+            @NotEmpty(message = "Добавьте варианты ответа") @Valid List<CreateOptionRequest> options
     ) {}
     public record CreateTestRequest(
             @NotBlank(message = "Укажите название теста") String title,
